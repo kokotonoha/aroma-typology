@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>性格タイプで見つける、あなたに合うアロマオイル診断</title>
+<meta name="description" content="10の質問であなたの性格タイプを診断し、ぴったりのアロマオイルをご提案します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f5c9d3;
+    --pink-deep: #e9a0b0;
+    --lavender: #d9c9ec;
+    --lavender-deep: #b8a4d9;
+    --mint: #c5e6d4;
+    --mint-deep: #95c9ae;
+    --cream: #fbf3e6;
+    --peach: #fde0cf;
+    --ink: #4a3f5c;
+    --ink-soft: #6a5f7c;
+    --white-warm: #fffaf4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Klee One", "Shippori Mincho", serif;
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.9;
+    position: relative;
+    overflow-x: hidden;
+    background:
+      linear-gradient(135deg, #fde0cf 0%, #f5c9d3 25%, #d9c9ec 55%, #c5e6d4 85%, #fbf3e6 100%);
+    background-attachment: fixed;
+  }
+
+  /* ノイズ質感 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: overlay;
+  }
+
+  /* 浮遊するブラー */
+  .floating-blur {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 14s ease-in-out infinite;
+  }
+  .blur-1 { width: 320px; height: 320px; background: var(--pink); top: -80px; left: -60px; }
+  .blur-2 { width: 280px; height: 280px; background: var(--lavender); top: 30%; right: -80px; animation-delay: -5s; }
+  .blur-3 { width: 360px; height: 360px; background: var(--mint); bottom: -100px; left: 20%; animation-delay: -9s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.08); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+  }
+
+  .sparkle {
+    display: inline-block;
+    font-size: 1.4rem;
+    margin: 0 0.3rem;
+    animation: twinkle 2.5s ease-in-out infinite;
+  }
+  .sparkle:nth-child(2) { animation-delay: 0.8s; }
+  .sparkle:nth-child(3) { animation-delay: 1.6s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .eyebrow {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: "Klee One", serif;
+    font-weight: 600;
+    font-size: 1.65rem;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+
+  h1 .accent {
+    background: linear-gradient(180deg, transparent 60%, var(--pink) 60%);
+    padding: 0 0.2em;
+  }
+
+  .header-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    animation: sway 4s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .card {
+    background: rgba(255, 250, 244, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 2.5rem 1.75rem;
+    box-shadow:
+      0 20px 60px rgba(181, 144, 180, 0.15),
+      0 8px 20px rgba(181, 144, 180, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .intro-text {
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    line-height: 2.1;
+  }
+
+  .intro-text p + p { margin-top: 1rem; }
+
+  .intro-decor {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    font-size: 1.5rem;
+    opacity: 0.7;
+  }
+
+  /* ボタン */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.15rem 2rem;
+    background: linear-gradient(135deg, var(--pink-deep) 0%, var(--lavender-deep) 100%);
+    color: var(--white-warm);
+    border: none;
+    border-radius: 999px;
+    font-family: "Klee One", serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow:
+      0 8px 24px rgba(233, 160, 176, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(233, 160, 176, 0.5);
+  }
+
+  .btn-primary:hover::before { left: 100%; }
+
+  .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    background: rgba(255, 250, 244, 0.7);
+    color: var(--ink-soft);
+    border: 1.5px solid rgba(184, 164, 217, 0.4);
+    border-radius: 999px;
+    font-family: "Klee One", serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    background: var(--lavender);
+    color: var(--ink);
+    border-color: var(--lavender-deep);
+    transform: translateY(-1px);
+  }
+
+  /* 進捗 */
+  .progress { margin-bottom: 2rem; }
+
+  .progress-text {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    text-align: center;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(217, 201, 236, 0.4);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--lavender-deep), var(--mint-deep));
+    background-size: 200% 100%;
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* 質問 */
+  .question {
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+    line-height: 1.9;
+    text-align: center;
+  }
+
+  .question::before {
+    content: "❀";
+    display: block;
+    color: var(--pink-deep);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 1.15rem 1.35rem;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    font-family: "Klee One", serif;
+    font-size: 0.98rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    line-height: 1.7;
+    box-shadow: 0 2px 8px rgba(181, 144, 180, 0.08);
+    animation: optionIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes optionIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .option:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--pink);
+    transform: translateY(-2px) translateX(2px);
+    box-shadow: 0 8px 20px rgba(233, 160, 176, 0.2);
+  }
+
+  .option:active { transform: scale(0.98); }
+
+  /* 結果 */
+  .result-sparkles {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3em;
+  }
+
+  .result-eyebrow {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    text-align: center;
+    color: var(--ink-soft);
+    letter-spacing: 0.3em;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .result-type {
+    font-family: "Klee One", serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .result-type .type-highlight {
+    background: linear-gradient(180deg, transparent 55%, var(--pink) 55%, var(--pink) 90%, transparent 90%);
+    padding: 0 0.2em;
+  }
+
+  .result-catch {
+    text-align: center;
+    color: var(--lavender-deep);
+    font-style: italic;
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .result-description {
+    font-size: 1rem;
+    line-height: 2.15;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+  }
+
+  .result-description p + p { margin-top: 1.15rem; }
+
+  /* アロマセクション */
+  .aroma-section {
+    background: linear-gradient(135deg, rgba(253, 224, 207, 0.5) 0%, rgba(245, 201, 211, 0.4) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 22px;
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .aroma-section::before {
+    content: "🌿";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white-warm);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(181, 144, 180, 0.15);
+  }
+
+  .aroma-section-title {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+    text-align: center;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .aroma-item {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed rgba(106, 95, 124, 0.2);
+  }
+
+  .aroma-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .aroma-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .aroma-name-en {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: var(--pink-deep);
+  }
+
+  .aroma-desc {
+    font-size: 0.95rem;
+    line-height: 1.95;
+    color: var(--ink);
+  }
+
+  /* アクションボタン */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.1rem 1.5rem;
+    background: var(--ink);
+    color: var(--white-warm);
+    border: none;
+    border-radius: 999px;
+    font-family: "Klee One", serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 16px rgba(74, 63, 92, 0.25);
+  }
+
+  .share-btn:hover {
+    background: var(--ink-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(74, 63, 92, 0.35);
+  }
+
+  .share-btn svg { width: 16px; height: 16px; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    color: var(--ink-soft);
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+
+  .hidden { display: none !important; }
+
+  /* スクロールバー */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(184, 164, 217, 0.4); border-radius: 10px; }
+
+  @media (min-width: 768px) {
+    h1 { font-size: 2rem; }
+    .result-type { font-size: 2.1rem; }
+    .card { padding: 3.5rem 2.75rem; }
+    .question { font-size: 1.25rem; }
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 1.45rem; }
+    .result-type { font-size: 1.45rem; }
+    .card { padding: 2rem 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-blur blur-1"></div>
+<div class="floating-blur blur-2"></div>
+<div class="floating-blur blur-3"></div>
+
+<div class="container">
+  <header>
+    <div class="header-icon">🌷</div>
+    <div class="eyebrow">
+      <span class="sparkle">✦</span>
+      Aroma Typology
+      <span class="sparkle">✦</span>
+    </div>
+    <h1>性格タイプで見つける<br><span class="accent">あなたに合うアロマ</span></h1>
+  </header>
+
+  <!-- スタート画面 -->
+  <section id="start-screen" class="card">
+    <div class="intro-text">
+      <p>10の質問に答えるだけで、あなたの性格タイプから心がほどけるアロマオイルをご提案します。</p>
+      <p>静かな場所で、直感のまま選んでみてください。所要時間はおよそ2分です。</p>
+    </div>
+    <div class="intro-decor">
+      <span>✿</span><span>✦</span><span>❀</span><span>✦</span><span>✿</span>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">
+      <span>診断をはじめる</span>
+      <span>✦</span>
+    </button>
+  </section>
+
+  <!-- 質問画面 -->
+  <section id="quiz-screen" class="card hidden">
+    <div class="progress">
+      <div class="progress-text" id="progress-text">Question 1 of 10</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 10%"></div></div>
+    </div>
+    <div class="question" id="question-text"></div>
+    <div class="options" id="options-container"></div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="result-screen" class="card hidden">
+    <div class="result-sparkles">✦ ✿ ✦</div>
+    <div class="result-eyebrow">Your Type</div>
+    <div class="result-type" id="result-type"></div>
+    <div class="result-catch" id="result-catch"></div>
+    <div class="result-description" id="result-description"></div>
+    <div class="aroma-section">
+      <div class="aroma-section-title">Recommended Aromas</div>
+      <div id="aroma-list"></div>
+    </div>
+    <div class="actions">
+      <a id="share-x" class="share-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>Xでシェアする</span>
+      </a>
+      <button class="btn-secondary" onclick="restart()">もう一度診断する</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>— Aroma Typology —</p>
+  </footer>
+</div>
+
+<script>
+const questions = [
+  { q: "休日の理想的な過ごし方は?", options: [
+    { text: "友人たちと賑やかに外出する", score: { E: 2, F: 1, A: 2 } },
+    { text: "カフェで読書やノート整理をする", score: { I: 2, L: 1, Q: 1 } },
+    { text: "気の合う人と静かに食事を楽しむ", score: { E: 1, F: 2, Q: 2 } },
+    { text: "家で自分のペースでのんびりする", score: { I: 2, F: 1, Q: 2 } }
+  ]},
+  { q: "初対面の人と話すとき、あなたは?", options: [
+    { text: "自分から積極的に話しかける", score: { E: 2, A: 1 } },
+    { text: "相手の話をじっくり聞く", score: { I: 1, F: 2, Q: 1 } },
+    { text: "話題を論理的に組み立てて話す", score: { L: 2, E: 1 } },
+    { text: "様子を見てから少しずつ打ち解ける", score: { I: 2, Q: 1 } }
+  ]},
+  { q: "重要な決断をするとき、重視するのは?", options: [
+    { text: "データや事実、客観的な根拠", score: { L: 2, Q: 1 } },
+    { text: "自分の直感や感覚", score: { F: 2, A: 1 } },
+    { text: "周囲の人の気持ちや意見", score: { F: 2, E: 1 } },
+    { text: "論理と感覚の両方を検討する", score: { L: 1, F: 1 } }
+  ]},
+  { q: "仕事や勉強で力を発揮する環境は?", options: [
+    { text: "活気のあるオープンな場所", score: { E: 2, A: 2 } },
+    { text: "静かで整理された空間", score: { I: 2, L: 1, Q: 2 } },
+    { text: "自然光が差し込む心地よい場所", score: { F: 2, Q: 1 } },
+    { text: "変化のある刺激的な環境", score: { A: 2, E: 1 } }
+  ]},
+  { q: "ストレスを感じたとき、まずすることは?", options: [
+    { text: "誰かに話を聞いてもらう", score: { E: 2, F: 1 } },
+    { text: "原因を分析して解決策を考える", score: { L: 2, A: 1 } },
+    { text: "好きな香りや音楽で気分を変える", score: { F: 2, Q: 1 } },
+    { text: "一人になって静かに過ごす", score: { I: 2, Q: 2 } }
+  ]},
+  { q: "新しいことを学ぶとき、あなたのスタイルは?", options: [
+    { text: "まず手を動かして試してみる", score: { A: 2, F: 1 } },
+    { text: "全体像や理論を先に理解する", score: { L: 2, I: 1 } },
+    { text: "人から教わりながら進める", score: { E: 2, F: 1 } },
+    { text: "自分のペースでじっくり深める", score: { I: 2, Q: 2 } }
+  ]},
+  { q: "友人との会話で、あなたが多いのは?", options: [
+    { text: "冗談を言って場を盛り上げる", score: { E: 2, A: 1 } },
+    { text: "相談に乗って共感する", score: { F: 2, E: 1 } },
+    { text: "有益な情報や意見を伝える", score: { L: 2, A: 1 } },
+    { text: "聞き役に徹する", score: { I: 2, F: 1, Q: 1 } }
+  ]},
+  { q: "理想の一日を一言で言うと?", options: [
+    { text: "充実していて刺激的", score: { A: 2, E: 1 } },
+    { text: "穏やかで満たされている", score: { Q: 2, F: 1 } },
+    { text: "効率的で生産的", score: { L: 2, A: 1 } },
+    { text: "自由で心が軽い", score: { I: 1, F: 2, Q: 1 } }
+  ]},
+  { q: "部屋を選ぶなら、どんな雰囲気?", options: [
+    { text: "明るくカラフルで物が多めでも楽しい", score: { E: 2, F: 1, A: 1 } },
+    { text: "ミニマルで機能的、無駄がない", score: { L: 2, Q: 1 } },
+    { text: "自然素材とやわらかな照明の空間", score: { F: 2, Q: 2 } },
+    { text: "落ち着いた色調で趣味のものに囲まれる", score: { I: 2, Q: 1 } }
+  ]},
+  { q: "自分を動物にたとえるなら?", options: [
+    { text: "好奇心旺盛なイルカや小鳥", score: { E: 2, A: 2 } },
+    { text: "静かに観察する猫やふくろう", score: { I: 2, Q: 2, L: 1 } },
+    { text: "穏やかで愛情深い犬やうさぎ", score: { F: 2, E: 1, Q: 1 } },
+    { text: "思慮深い狼や象", score: { L: 1, I: 1, Q: 2 } }
+  ]}
+];
+
+const results = {
+  EFA: {
+    name: "サンシャイン・ソーシャライザー型",
+    catch: "Radiant Connector",
+    description: [
+      "あなたは太陽のように明るく、周囲を自然と惹きつける存在です。感受性が豊かで人との関わりに喜びを見出し、その場の空気を温かく変える力があります。行動力もあり、思い立ったらすぐに動ける瞬発力が魅力。",
+      "一方で、感情の振れ幅が大きく、人の気持ちを受け取りすぎて疲れてしまうことも。心がオープンな分、自分を守るケアが必要なタイプです。香りで気持ちをリセットする習慣が、あなたの輝きを長く保ちます。"
+    ],
+    aromas: [
+      { name: "スイートオレンジ", en: "Sweet Orange", desc: "太陽のような明るい柑橘の香り。気分を前向きにし、緊張をほぐします。ディフューザーで朝の空間に香らせるのがおすすめ。" },
+      { name: "ベルガモット", en: "Bergamot", desc: "爽やかさと優雅さを兼ね備えた香り。不安や焦りを鎮め、社交的な場面でも心の余裕を保たせてくれます。" }
+    ]
+  },
+  ELA: {
+    name: "パッショネイト・リーダー型",
+    catch: "Driven Spirit",
+    description: [
+      "あなたは目標に向かって進む推進力と、周囲を巻き込むエネルギーを持っています。論理的に物事を整理し、決断のスピードも早い。リーダーシップを発揮する場面が多いタイプです。",
+      "ただし、走り続けるあまり心身の疲労に気づきにくい面もあります。頭の回転が速いぶん、スイッチを切るのが苦手になりがち。集中とリラックスを切り替える香りが、あなたのパフォーマンスをさらに引き上げます。"
+    ],
+    aromas: [
+      { name: "ローズマリー", en: "Rosemary", desc: "頭をクリアにし、集中力と記憶力を高める香り。仕事や勉強の前に深呼吸すると思考が整います。" },
+      { name: "ペパーミント", en: "Peppermint", desc: "爽快な刺激で疲労感をリフレッシュ。決断の前や会議前のひと吸いで、スイッチが入ります。" }
+    ]
+  },
+  EFQ: {
+    name: "ウォーム・ハーモナイザー型",
+    catch: "Gentle Bloom",
+    description: [
+      "あなたは人との調和を大切にし、場をやわらかく包む温度を持っています。共感力が高く、相手の気持ちを自然に汲み取れる繊細さが魅力。周囲からの信頼も厚いタイプです。",
+      "やさしさゆえに自分より他人を優先しがちで、気づかぬうちに心が満たされないまま過ごすこともあります。花のような甘く豊かな香りが、あなた自身を労わる時間を作ってくれます。"
+    ],
+    aromas: [
+      { name: "ゼラニウム", en: "Geranium", desc: "バラに似た甘く華やかな香り。ホルモンバランスを整え、感情の波を穏やかにします。夜のバスタイムにひと滴。" },
+      { name: "イランイラン", en: "Ylang Ylang", desc: "濃厚でエキゾチックな花の香り。緊張を解き、自分を大切にする感覚を呼び覚まします。" }
+    ]
+  },
+  ELQ: {
+    name: "ストラテジック・コネクター型",
+    catch: "Clear Architect",
+    description: [
+      "あなたは冷静な観察力と社交性を併せ持つ、バランス感覚に優れたタイプです。人との関わりを楽しみながらも、感情に流されず物事を見通せる知性があります。調整役として重宝される場面も多いはず。",
+      "一方で、常に周囲に気を配っているため、頭が休まりにくい傾向も。クリアで澄んだ香りが、思考の切り替えと心の余白を作る助けになります。"
+    ],
+    aromas: [
+      { name: "レモン", en: "Lemon", desc: "クリーンで透明感のある香り。思考をクリアにし、判断力を研ぎ澄ませます。仕事始めの空間にぴったり。" },
+      { name: "ユーカリ", en: "Eucalyptus", desc: "爽やかで通り抜ける香り。呼吸を深くし、停滞した気分を一新してくれます。" }
+    ]
+  },
+  IFA: {
+    name: "クリエイティブ・ドリーマー型",
+    catch: "Quiet Visionary",
+    description: [
+      "あなたは内側に豊かな世界を持つ、感性の人です。表には見せなくても、心の中では常に何かを感じ、考え、想像している。静けさの中で最も創造性を発揮するタイプです。",
+      "外の刺激に敏感で、人の感情や環境の変化を深く受け取ります。動き続けたい気持ちと、一人になりたい気持ちの両方を抱えることも。繊細な心を守りながら動けるよう、香りで静かな境界線を作りましょう。"
+    ],
+    aromas: [
+      { name: "ラベンダー", en: "Lavender", desc: "万能のリラックスハーブ。高ぶった神経を鎮め、質の良い眠りへ導きます。枕元やハンカチに。" },
+      { name: "ネロリ", en: "Neroli", desc: "ビターオレンジの花から採れる高貴で繊細な香り。不安や心配を和らげ、自己受容を深めます。" }
+    ]
+  },
+  ILA: {
+    name: "エクスプローラー・シンカー型",
+    catch: "Silent Seeker",
+    description: [
+      "あなたは静かに深く考え、独自の視点で世界を探求するタイプです。表面的な答えで満足せず、本質を見抜こうとする知的好奇心が原動力。一人で没頭する時間にこそ、真の力を発揮します。",
+      "行動的でありながらも、心の動きは内側で完結することが多いため、周囲には落ち着いて見られがち。集中を支え、精神的な軸を保つ香りが、あなたの探求をしなやかに支えます。"
+    ],
+    aromas: [
+      { name: "フランキンセンス", en: "Frankincense", desc: "古くから瞑想に使われてきた樹脂の香り。呼吸を深くし、精神の中心に戻る感覚をもたらします。" },
+      { name: "ティートリー", en: "Tea Tree", desc: "清々しく凛とした香り。心の浄化と集中を助け、思考の雑音を静めます。" }
+    ]
+  },
+  IFQ: {
+    name: "ジェントル・ヒーラー型",
+    catch: "Still Waters",
+    description: [
+      "あなたは深く穏やかな湖のような人です。感受性が豊かで、他者の痛みや喜びを静かに受け止める力を持っています。派手さはないけれど、その存在が周囲を癒やしている。そんなタイプです。",
+      "心の繊細さゆえに、日々の小さな刺激でも消耗しやすい傾向があります。あなたに必要なのは、自分を包み込む甘く温かな香り。一日の終わりに香りで自分を労わる儀式が、心を保つ鍵になります。"
+    ],
+    aromas: [
+      { name: "カモミール・ローマン", en: "Roman Chamomile", desc: "青リンゴのようなやさしい香り。神経の高ぶりを静め、深い安心感を与えます。眠る前のお供に。" },
+      { name: "サンダルウッド", en: "Sandalwood", desc: "深く甘い樹木の香り。心の奥にある疲れを溶かし、静かな幸福感を呼び覚まします。" }
+    ]
+  },
+  ILQ: {
+    name: "クワイエット・セージ型",
+    catch: "Rooted Wisdom",
+    description: [
+      "あなたは物事を俯瞰し、本質を見抜く知恵を持つタイプです。言葉数は少なくても、発する一言には重みがある。自分の内側に確かな軸があり、流行や他人の意見に流されない強さを持っています。",
+      "その静けさは大きな長所ですが、内に抱え込みすぎて心が固まってしまうこともあります。大地に根を張るような深い香りが、あなたの内面を解きほぐし、穏やかな流れを取り戻してくれます。"
+    ],
+    aromas: [
+      { name: "シダーウッド", en: "Cedarwood", desc: "深く落ち着いた樹木の香り。心を大地に戻し、安定と静けさをもたらします。書斎や寝室に。" },
+      { name: "ベチバー", en: "Vetiver", desc: "土を思わせる重厚でエキゾチックな香り。考えすぎを鎮め、今この瞬間に意識を引き戻します。" }
+    ]
+  }
+};
+
+let currentQuestion = 0;
+let scores = { E: 0, I: 0, L: 0, F: 0, A: 0, Q: 0 };
+
+function startQuiz() {
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  currentQuestion = 0;
+  scores = { E: 0, I: 0, L: 0, F: 0, A: 0, Q: 0 };
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById("question-text").textContent = q.q;
+  document.getElementById("progress-text").textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+  document.getElementById("progress-fill").style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.text;
+    btn.style.animationDelay = `${idx * 0.08}s`;
+    btn.onclick = () => selectOption(opt.score);
+    container.appendChild(btn);
+  });
+
+  document.getElementById("quiz-screen").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function selectOption(score) {
+  for (const key in score) scores[key] += score[key];
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    const card = document.getElementById("quiz-screen");
+    card.style.transition = "opacity 0.3s ease";
+    card.style.opacity = "0";
+    setTimeout(() => {
+      showQuestion();
+      card.style.opacity = "1";
+    }, 300);
+  } else {
+    showResult();
+  }
+}
+
+function determineType() {
+  const e = scores.E > scores.I ? "E" : "I";
+  const t = scores.L > scores.F ? "L" : "F";
+  const p = scores.A > scores.Q ? "A" : "Q";
+  return e + t + p;
+}
+
+function showResult() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  const resultScreen = document.getElementById("result-screen");
+  resultScreen.classList.remove("hidden");
+
+  const type = determineType();
+  const r = results[type];
+
+  document.getElementById("result-type").innerHTML = `あなたは<br><span class="type-highlight">${r.name}</span>`;
+  document.getElementById("result-catch").textContent = r.catch;
+
+  const descEl = document.getElementById("result-description");
+  descEl.innerHTML = r.description.map(p => `<p>${p}</p>`).join("");
+
+  const aromaList = document.getElementById("aroma-list");
+  aromaList.innerHTML = r.aromas.map(a => `
+    <div class="aroma-item">
+      <div class="aroma-name">${a.name}<span class="aroma-name-en">${a.en}</span></div>
+      <div class="aroma-desc">${a.desc}</div>
+    </div>
+  `).join("");
+
+  const shareText = `わたしは「${r.name}」でした🌿\nおすすめアロマは${r.aromas[0].name}と${r.aromas[1].name}\n#アロマ診断`;
+  const shareUrl = window.location.href.split("?")[0];
+  document.getElementById("share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
+  resultScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function restart() {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+  document.getElementById("start-screen").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>
